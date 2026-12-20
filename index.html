@@ -104,6 +104,12 @@ dialog a{font-weight:600;justify-content:start}
  dialog[open]{animation:appear .3s ease-out}
  @keyframes appear{from{opacity:0;transform:translateY(12px)}}
 }
+#player audio{display:block;width:100%;margin:18px 0 10px}
+#state{font-size:15px;margin-bottom:12px;min-height:24px}
+#drive{background:var(--ink);color:white;border-radius:24px;justify-content:center;text-decoration:none}
+.options{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;margin-top:8px}
+.options button{text-decoration:underline;text-underline-offset:4px}
+#localHelp{font-size:14px;margin-top:6px}
 </style>
 <main>
 <header>
@@ -132,7 +138,9 @@ dialog a{font-weight:600;justify-content:start}
 </section></div>
 <footer>Respect each speaker’s anonymity.<br><p id="notice" role="status"></p></footer>
 </main>
-<dialog aria-labelledby="speaker"><div class="line" style="margin:0"><h3 id="speaker"></h3><button aria-label="Close player" id="close">×</button></div><p id="when"></p><div id="player"></div><p>Press play in the Google Drive player. If it asks you to sign in, open the recording in Drive.</p><a id="drive" target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a></dialog>
+<dialog aria-labelledby="speaker"><div class="line" style="margin:0"><h3 id="speaker"></h3><button aria-label="Close player" id="close">×</button></div><p id="when"></p><div id="player"></div><p id="state" role="status"></p><a id="drive" target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>
+<div class="options"><button id="alternate">Use Drive player</button><a id="download" target="_blank" rel="noopener noreferrer">Download MP3 ↗</a></div>
+<details id="localHelp"><summary>Still no sound?</summary><p>Download the MP3, then select it here to listen on this device. The file stays on your device.</p><button id="choose">Choose downloaded MP3</button><input type="file" hidden id="local" accept=".mp3,audio/mpeg"></details></dialog>
 <script>
 const $=id=>document.getElementById(id)
 const recordings =
@@ -290,20 +298,84 @@ const dateText=r=>new Date(r.date+'T12:00:00').toLocaleDateString('en-US',{dateS
 const key='hope-serenity-bookmarks-v1'
 let saved=new Set(),onlySaved=false
 try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+let stopPlayer=()=>{}
 function listen(r){
+ stopPlayer()
  $('speaker').textContent=r.name
  $('when').textContent=dateText(r)
  const base='https://drive.google.com/file/d/'+r.id
+ const stream='https://drive.usercontent.google.com/download?id='+encodeURIComponent(r.id)+'&export=download'
+ const state=$('state'),player=$('player'),alternate=$('alternate')
  $('drive').href=base+'/view'
- const frame=document.createElement('iframe')
- frame.title='Google Drive audio player for '+r.name
- frame.src=base+'/preview'
- frame.allow='autoplay'
- $('player').replaceChildren(frame)
+ $('download').href=stream
+ $('localHelp').open=false
+ $('local').value=''
  dialog.showModal()
+ function preview(){
+  stopPlayer()
+  const frame=document.createElement('iframe')
+  frame.title='Google Drive audio player for '+r.name
+  frame.src=base+'/preview'
+  frame.allow='autoplay'
+  player.replaceChildren(frame)
+  state.textContent='Tap Play inside the Drive player. If it stays at 0:00, open in Google Drive or download the MP3.'
+  alternate.textContent='Retry audio player'
+  alternate.onclick=()=>start()
+  stopPlayer=()=>player.replaceChildren()
+ }
+ function start(file){
+  stopPlayer()
+  const audio=document.createElement('audio')
+  const localURL=file?URL.createObjectURL(file):null
+  let active=true,timer
+  const message=text=>{if(active)state.textContent=text}
+  function waiting(){
+   if(!active)return
+   clearTimeout(timer)
+   message('Loading audio…')
+   timer=setTimeout(()=>message('Still loading. Try the Drive player or open in Google Drive.'),10000)
+  }
+  function fail(){
+   clearTimeout(timer)
+   if(!active)return
+   if(localURL)message('This file could not play. Choose a downloaded MP3.')
+   else preview()
+  }
+  stopPlayer=()=>{
+   active=false
+   clearTimeout(timer)
+   audio.pause()
+   audio.removeAttribute('src')
+   audio.load()
+   if(localURL)URL.revokeObjectURL(localURL)
+   player.replaceChildren()
+  }
+  alternate.textContent='Use Drive player'
+  alternate.onclick=preview
+  audio.controls=true
+  audio.setAttribute('aria-label',file?file.name:r.name+' speaker recording')
+  audio.onwaiting=waiting
+  audio.onerror=fail
+  audio.onplaying=()=>{clearTimeout(timer);message(file?file.name:'Playing')}
+  audio.onpause=()=>{clearTimeout(timer);message('Paused')}
+  audio.onended=()=>message('Recording finished')
+  player.replaceChildren(audio)
+  waiting()
+  audio.src=localURL||stream
+  audio.play().catch(error=>{
+   if(!active)return
+   if(error.name==='NotAllowedError'){
+    clearTimeout(timer)
+    message('Tap Play in the audio controls.')
+   }else fail()
+  })
+ }
+ $('choose').onclick=()=>$('local').click()
+ $('local').onchange=()=>{const file=$('local').files[0];if(file)start(file)}
+ start()
 }
 $('close').onclick=()=>dialog.close()
-dialog.onclose=()=>$('player').replaceChildren()
+dialog.onclose=()=>{if(!dialog.open){stopPlayer();stopPlayer=()=>{};$('local').value=''}}
 $('saved').innerHTML=mark+'Saved'
 $('year').add(new Option('All years',''))
 for(const year of new Set(recordings.map(r=>r.date.slice(0,4))))$('year').add(new Option(year,year))
