@@ -2,71 +2,96 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf8f2">
+<meta name="theme-color" content="#f5efdc">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Hope &amp; Serenity · Speaker recordings</title>
 <style>
-.save svg,#saved svg{fill:none}.save[aria-pressed=true] svg,#saved[aria-pressed=true] svg{fill:currentColor}
-*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#193f40;font:16px system-ui,sans-serif}main{width:min(100% - 36px,960px);margin:auto;padding-bottom:60px}
-button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer}button,select,input{background:none;border:0;padding:0}button,a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px}svg{display:block;flex:none}button:hover,a:hover{opacity:.78}header,.line,.tools,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:86px}header strong{display:flex;align-items:center;gap:11px;font:normal clamp(21px,4vw,30px) Georgia,serif;letter-spacing:-.04em}
-header button,.tools,select,.pill,a{font-size:14px;font-weight:600}
-.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:#13383b;color:#fff8e9;padding:46px;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-#scene,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.hero:after{content:"";background:linear-gradient(90deg,#103539 0%,#103539eb 22%,transparent 72%);z-index:-1}
-small{display:block;text-transform:uppercase;font:bold 11px system-ui;letter-spacing:.17em;color:#ffdbab}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}h1{font-size:clamp(42px,6vw,68px);margin:10px 0 2px}p{line-height:1.5}.hero p{color:#e2ece7}.pill{border-radius:30px;padding:0 21px;background:#ffdfae;color:#163b3a;margin-top:25px;min-height:48px}
-.line{margin:39px 0 20px}h2{font-size:clamp(28px,4vw,38px)}#count{color:#536d69;font-size:14px}
-.tools{margin-bottom:16px}.search,select{display:flex;align-items:center;gap:10px;border:1px solid #ced7cf;border-radius:13px;padding:0 14px;height:48px;background:#fffefa}.search{flex:1;min-width:0}input{width:100%;min-width:0;font-weight:400;font-size:16px}select{max-width:40%}
-.row{border-bottom:1px solid #dce1d9;padding:10px 0}.listen{flex:1;justify-content:start;text-align:left;gap:18px;padding:6px 0}.play{background:#e1ece6;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:none}.listen:hover .play,[aria-pressed=true]{background:#174c49;color:white}
-b{font-size:18px;font-weight:600}time{font-size:14px;color:#506965;margin-left:auto}.save,#saved{width:44px;border-radius:30px}#saved{width:auto;padding:0 14px}.save[aria-pressed=true]{color:#996128;background:transparent}button[aria-pressed=true] svg{fill:currentColor}
-dialog{background:#faf8f2;color:inherit;border:none;border-radius:22px;width:min(94%,540px);padding:22px}dialog::backdrop{background:#062727ad}h3{font-size:31px}iframe{width:100%;height:200px;border:0;border-radius:12px;margin:18px 0;background:#242424}dialog p,footer,#empty{font-size:14px;color:#526962}footer,#empty{text-align:center;padding:32px 0}footer button,dialog a{text-decoration:underline;text-underline-offset:4px}#close{width:44px;font-size:26px}
-@media(max-width:620px){header{height:73px}header strong{gap:6px}#saved{padding:0 6px;font-size:13px;gap:4px}.hero{padding:24px;min-height:264px;justify-content:flex-end}.hero:after{background:linear-gradient(60deg,#103539 4%,#103539c9 38%,transparent 80%)}.hero p{font-size:14px}.line{margin:28px 0 16px}.tools,.listen{gap:10px}select,.search{padding:0 8px}time{display:block;margin-top:3px;font-size:13px}.listen{display:grid;grid-template-columns:44px 1fr;gap:0 13px}.play{grid-row:span 2;width:44px;height:44px}time{margin-left:0}.pill{margin-top:20px}#count{font-size:13px}}
+*{box-sizing:border-box}
+:root{--ink:#101b3b;--paper:#f5efdc;--gold:#dfbe6f;--sand:#e4d6c1;--brown:#684e22}
+body{margin:0;background:#eae5d7;color:var(--ink);font:16px/1.4 "Arial Narrow","Avenir Next Condensed",system-ui,sans-serif}
+main{max-width:784px;margin:auto;background:var(--paper);min-height:100vh;box-shadow:0 0 60px #3c33200d}
+h1,h2,h3,p{margin:0}
+h1{font:32px Georgia,serif}
+header{text-align:center;color:#29211d}
+header img{display:block;width:100%;height:auto;mask-image:linear-gradient(#000 96%,transparent);-webkit-mask-image:linear-gradient(#000 96%,transparent)}
+.details{padding:8px 12px 0;font-size:clamp(16px,3vw,21px);line-height:1.48}
+.details p{font-size:.93em}
+a,button,input,select{color:inherit;font:inherit}
+a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;cursor:pointer}
+button,input,select{border:none;background:none;padding:0}
+a{text-underline-offset:4px;text-decoration-color:#987941}
+:focus-visible{outline:3px solid #396a94;outline-offset:2px}
+.links{display:flex;justify-content:center;align-items:center;gap:20px;color:var(--ink);font-size:16px;font-weight:600;margin-top:3px}
+.links svg{color:#517ea0}
+.accent{display:block;width:62%;max-width:410px;margin:3px auto 16px;color:#859da3}
+section{padding:0 clamp(14px,6vw,55px)}
+.line,.tools,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2,h3{font:normal clamp(26px,5vw,38px)/1.2 Georgia,serif;letter-spacing:-.035em;color:#312322}
+#saved{border:1px solid #a39678;border-radius:24px;padding:0 14px;font-weight:600}
+#saved[aria-pressed=true],.play{background:var(--ink);color:var(--paper)}
+.save svg,#saved svg{fill:none}
+button[aria-pressed=true] svg{fill:currentColor}
+.tools{margin:14px 0 16px}
+.search,select{height:46px;border-radius:12px;background:#fffcf2;border:1px solid #c5b79b;padding:0 12px}
+select{cursor:pointer;max-width:40%}
+.search{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+input{width:100%;min-width:0;font-size:16px}
+svg{flex:none}
+.row{background:var(--gold);border-radius:16px;padding:7px 10px 7px 16px;margin:6px 0}
+.row:nth-child(even){background:var(--sand);color:#59411d}
+.listen{flex:1;justify-content:flex-start;gap:16px;text-align:left;padding:6px 0}
+.play{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none}
+.row:nth-child(even) .play{background:var(--brown)}
+.listen:hover .play{box-shadow:0 0 0 4px #fff8}
+b{font-size:21px}
+.latest b:after{content:"Latest";display:inline-block;margin-left:10px;font:700 10px system-ui;text-transform:uppercase;letter-spacing:.09em;vertical-align:middle;border:1px solid currentColor;padding:2px 6px;border-radius:12px}
+time{margin-left:auto;font-size:17px;font-weight:500}
+.save,#close{width:44px;border-radius:50%}
+.save:hover,#close:hover{background:#fff4}
+#count,#empty,footer,dialog p{color:#615440;text-align:center}
+#count{margin:18px 0 10px}
+footer{padding:10px 0 32px;font-size:15px}
+dialog{width:min(94%,520px);padding:22px;border:none;border-radius:22px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#101b3bbd}
+dialog p{text-align:left}
+dialog a{font-weight:650}
+#close{font-size:26px}
+iframe{width:100%;height:200px;border:0;border-radius:12px;margin:16px 0;background:#242424}
+@media(max-width:590px){
+ .listen{display:grid;grid-template-columns:42px 1fr;gap:0 12px;line-height:1.25}
+ .play{grid-row:span 2}
+ time{margin:2px 0 0;font-size:15px}
+ .row{padding:5px 6px 5px 12px}
+ .links{gap:14px;font-size:15px}
+ .accent{margin-bottom:12px}
+ .search,select{padding:0 8px}
+ .tools{gap:7px}
+ #saved{padding:0 10px}
+}
 </style>
 <main>
-<header><strong><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="16" r="10" fill="#d88b50"/><path d="M1 19H35M5 24H31M10 29H26" stroke="#174c49" stroke-width="2.8" stroke-linecap="round"/></svg>Hope &amp; Serenity</strong><button id="saved" aria-pressed="false"></button></header>
-<section class="hero">
-<svg id="scene" viewBox="0 0 960 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#90b3ae"/><stop offset=".46" stop-color="#ffd299"/><stop offset=".58" stop-color="#eda174"/><stop offset="1" stop-color="#447974"/></linearGradient>
-<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#ffdeae"/><stop offset="1" stop-color="#467779"/></linearGradient>
-<filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
-<path id="fir" d="M0 0L-5 15 -2 14 -9 26 -5 24 -12 37 -7 35 -15 48 -2 46 -2 53 2 53 2 46 15 48 7 35 12 37 5 24 9 26 2 14 5 15Z"/>
-</defs>
-<rect width="960" height="330" fill="url(#sky)"/>
-<circle cx="691" cy="111" r="53" fill="#fff3c7"/>
-<path fill="#be9380" d="M0 180L382 65 545 133 609 99 651 135 686 146 781 93 808 100 960 32V220H0Z"/>
-<path fill="#738e87" d="M0 0H312L458 65 540 121 638 148 715 174 813 126 887 78 960 60V220H0Z"/>
-<path fill="#376565" d="M0 0H285L386 66 491 142 550 153 650 190 764 186 842 144 960 91V230H0Z"/>
-<path fill="url(#lake)" d="M0 185H960V330H0Z"/>
-<g id="ripples"></g>
-<path fill="#214d4e" d="M0 55L407 134 539 186 617 202 397 222 0 289ZM960 123L871 163 802 193 728 205 960 221Z"/>
-<g id="trees" fill="#102f32"></g>
-<path fill="#102f32" d="M0 60L340 138 493 230 580 262 295 330H0ZM960 171L888 202 838 243 785 257 858 271 782 282 685 330H960Z"/>
-<rect width="100%" height="100%" filter="url(#grain)" opacity=".105"/>
-</svg>
-<small id="label"></small><h1 id="featured"></h1><p id="date"></p><button class="pill" id="open"></button>
-</section>
-<div class="line"><h2 id="heading">Recordings</h2><span id="count" role="status"></span></div>
+<header>
+<h1><img src="meeting-header.svg" width="896" height="358" alt="Hope and Serenity Monthly Speaker Meeting"></h1>
+<div class="details">
+<strong>Third Saturday of the month</strong>
+<p>Snacks &amp; fellowship at 6 PM</p>
+<p>Speaker meeting from 7 to 8:15 PM</p>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=6201+Watt+Ave+North+Highlands+CA" target="_blank" rel="noopener noreferrer" aria-label="Directions to Capitol Free Will Baptist Church, 6201 Watt Avenue, North Highlands"><svg width="16" height="21" viewBox="0 0 16 21" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 21Q0 12 0 8a8 8 0 1 1 16 0Q16 12 8 21M8 5a3 3 0 1 0 0 6 3 3 0 1 0 0-6"/></svg>6201 Watt Ave.</a>
+<a href="https://www.aasacramento.org/wp-content/uploads/2026/12/Hope-and-Serenity-Speaker-Meeting-Dec-26-Apr-27.pdf" target="_blank" rel="noopener noreferrer">Meeting flyer ↗</a></div>
+</div>
+<svg class="accent" viewBox="0 0 440 24" aria-hidden="true"><path d="M2 12H438" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M52 23 Q98 -13 205 14 Q95 1 52 23 M81 14 Q123 9 189 23 Q127 16 81 14 M235 3 Q324 18 388 1 Q362 28 235 3"/></svg>
+</header>
+<section aria-label="Speaker archive">
+<div class="line"><h2 id="heading">Recordings</h2><button id="saved" aria-pressed="false"></button></div>
 <div class="tools"><label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" id="query" placeholder="Search speakers" aria-label="Search speakers or dates"></label><select id="year" aria-label="Filter by year"></select></div>
 <div id="list"></div><p id="empty"></p>
+<p id="count" role="status"></p></section>
 <footer>Respect each speaker’s anonymity.<br><p id="notice" role="status"></p></footer>
 </main>
 <dialog aria-labelledby="speaker"><div class="line" style="margin:0"><h3 id="speaker"></h3><button aria-label="Close player" id="close">×</button></div><p id="when"></p><div id="player"></div><p>Press play in the Google Drive player. If it asks you to sign in, open the recording in Drive.</p><a id="drive" target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a></dialog>
 <script>
 const $=id=>document.getElementById(id)
-let seed=13,ripples='',trees=''
-function random(){seed=seed*16807%2147483647;return seed/2147483647}
-for(let i=0;i<180;i++){
- const y=random()*145,w=random()*68+2,x=i%2?691+(random()-.5)*(40+y):random()*960
- ripples+='<rect x="'+(x-w/2)+'" y="'+(185+y)+'" width="'+w+'" height="'+(random()*2+.4)+'" fill="'+(i%2?'#fff4c4':'#336c74')+'" opacity=".45"/>'
-}
-for(let i=0;i<100;i++){
- const x=815+random()*150,y=258-(x-815)*.49,s=(.18+random()*1.1)*(x-790)/85
- trees+='<use href="#fir" transform="translate('+x+' '+(y-49*s)+') scale('+s+')"/>'
-}
-$('ripples').innerHTML=ripples; $('trees').innerHTML=trees
-function scene(){const w=$("scene").clientWidth,h=$("scene").clientHeight; $("scene").setAttribute("preserveAspectRatio","none");const width=Math.min(960,330*w/h);$("scene").setAttribute("viewBox",Math.min(960-width,691-width*.73)+" 0 "+width+" 330")}
-scene();window.addEventListener('resize',scene)
 const recordings =
 [
   {
@@ -211,12 +236,6 @@ function listen(r){
 }
 $('close').onclick=()=>dialog.close()
 dialog.onclose=()=>$('player').replaceChildren()
-const latest=recordings[0]
-$('label').textContent='Latest speaker'
-$('featured').textContent=latest.name
-$('date').textContent=dateText(latest)
-$('open').innerHTML=play+'Listen now'
-$('open').onclick=()=>listen(latest)
 $('saved').innerHTML=mark+'Saved'
 $('year').add(new Option('All years',''))
 for(const year of new Set(recordings.map(r=>r.date.slice(0,4))))$('year').add(new Option(year,year))
@@ -231,7 +250,7 @@ function render(){
  $('list').replaceChildren()
  for(const r of rows){
   const row=document.createElement('div')
-  row.className='row'
+  row.className=r===recordings[0]?'row latest':'row'
   row.innerHTML='<button class="listen"><span class="play">'+play+'</span><b></b><time></time></button><button class="save">'+mark+'</button>'
   row.querySelector('b').textContent=r.name
   const time=row.querySelector('time')
